@@ -1,0 +1,23 @@
+fastapi[standard]
+sqlalchemy
+psycopg[binary]
+pydantic-settings
+alembic
+pyjwt
+pwdlib[argon2]
+pytest
+streamlit
+pandas
+faker
+google-genai
+rapidfuzz
+
+# Chatbot
+langchain
+langchain-google-genai
+
+# Forecasting
+prophet
+
+# AI agent
+langgraph
