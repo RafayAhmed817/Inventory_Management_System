@@ -21,9 +21,6 @@ def test_database():
     assert response.status_code == 200
     assert response.json() == {"database": "ok"}
 
-    
-
-
 
 
 
