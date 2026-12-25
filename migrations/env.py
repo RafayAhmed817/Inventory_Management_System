@@ -21,7 +21,7 @@ if config.config_file_name is not None:
 
 
 from app.core.database import Base, engine
-from app.models.user import User
+import app.models
 
 target_metadata = Base.metadata
 
