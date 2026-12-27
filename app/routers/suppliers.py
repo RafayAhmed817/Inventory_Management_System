@@ -13,7 +13,7 @@ router = APIRouter(prefix="/suppliers", tags=["Suppliers"])
 def get_supplier_or_404(supplier_id: int, db: Session) -> Supplier:
     supplier = db.get(Supplier, supplier_id)
     if supplier is None:
-        raise HTTPException(status_code=404, detail="Supplier nahi mila")
+        raise HTTPException(status_code=404, detail="Supplier not found")
     return supplier
 
 
@@ -27,12 +27,15 @@ def get_supplier(supplier_id: int, db: Session = Depends(get_db)):
     return get_supplier_or_404(supplier_id, db)
 
 
+
 @router.post("", response_model=SupplierRead, status_code=201)
 def create_supplier(data: SupplierCreate, db: Session = Depends(get_db)):
     supplier = Supplier(**data.model_dump())
     db.add(supplier)
     db.commit()
     return supplier
+
+
 
 
 @router.put("/{supplier_id}", response_model=SupplierRead)
@@ -44,6 +47,8 @@ def update_supplier(supplier_id: int, data: SupplierCreate, db: Session = Depend
     return supplier
 
 
+
+
 @router.delete("/{supplier_id}", status_code=204)
 def delete_supplier(supplier_id: int, db: Session = Depends(get_db)):
     supplier = get_supplier_or_404(supplier_id, db)
@@ -52,4 +57,7 @@ def delete_supplier(supplier_id: int, db: Session = Depends(get_db)):
         db.commit()
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Is supplier ki purchases maujood hain, delete nahi ho sakta")
+        raise HTTPException(status_code=409, detail="Cannot delete this supplier because it has related purchases")
+
+    
+
