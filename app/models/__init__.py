@@ -6,6 +6,7 @@ from app.models.sale import Sale, SaleItem, SaleReturn
 from app.models.stock import StockMovement
 from app.models.user import User
 
+
 __all__ = [
     "Customer",
     "CustomerPayment",
@@ -20,3 +21,5 @@ __all__ = [
     "Supplier",
     "User",
 ]
+
+
