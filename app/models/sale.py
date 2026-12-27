@@ -34,7 +34,7 @@ class SaleReturn(Base):
     __tablename__ = "sale_returns"
     __table_args__ = (
         CheckConstraint("quantity > 0", name="ck_sale_returns_quantity"),
-        CheckConstraint("refund_type IN ('cash', 'udhaar')", name="ck_sale_returns_refund_type"),
+        CheckConstraint("refund_type IN ('cash', 'credit')", name="ck_sale_returns_refund_type"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
